@@ -266,7 +266,11 @@ export default function Home() {
           {showSettings && (
             <div className="absolute inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
               <div className="w-full max-w-4xl max-h-[90vh] overflow-y-auto">
-                <ProviderSettings onClose={() => setShowSettings(false)} />
+                <ProviderSettings 
+                  onClose={() => setShowSettings(false)}
+                  selectedProviders={preferences.selectedProviders}
+                  onProvidersChange={(providers) => updatePreference('selectedProviders', providers)}
+                />
               </div>
             </div>
           )}

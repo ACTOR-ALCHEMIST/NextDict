@@ -17,10 +17,17 @@ interface ProviderConfig {
 
 interface ProviderSettingsProps {
   onClose?: () => void
+  selectedProviders?: TranslationProvider[]
+  onProvidersChange?: (providers: TranslationProvider[]) => void
   className?: string
 }
 
-export function ProviderSettings({ onClose, className = '' }: ProviderSettingsProps) {
+export function ProviderSettings({ 
+  onClose, 
+  selectedProviders = [], 
+  onProvidersChange, 
+  className = '' 
+}: ProviderSettingsProps) {
   const [providers, setProviders] = useState<ProviderConfig[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [activeProvider, setActiveProvider] = useState<TranslationProvider | null>(null)
@@ -188,7 +195,7 @@ export function ProviderSettings({ onClose, className = '' }: ProviderSettingsPr
       {/* Header */}
       <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-700">
         <h2 className="text-xl font-semibold text-gray-900 dark:text-white">
-          Translation Providers
+          Translation Settings
         </h2>
         {onClose && (
           <Button variant="ghost" size="sm" onClick={onClose}>
@@ -288,6 +295,76 @@ export function ProviderSettings({ onClose, className = '' }: ProviderSettingsPr
             </div>
           )
         })}
+
+        {/* Provider Selection for Translation */}
+        {onProvidersChange && (
+          <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+            <h3 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
+              Active Providers for Translation
+            </h3>
+            <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
+              Select which providers to use for translation. Multiple providers will run in parallel for comparison.
+            </p>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {providers
+                .filter(provider => provider.enabled && provider.hasApiKey)
+                .map((provider) => {
+                  const uiConfig = PROVIDER_UI_CONFIG[provider.name] || { icon: '🔧', color: '#666666' }
+                  const isSelected = selectedProviders.includes(provider.name)
+                  
+                  return (
+                    <label
+                      key={provider.name}
+                      className={`flex items-center gap-3 p-3 border rounded-lg cursor-pointer transition-colors ${
+                        isSelected 
+                          ? 'border-blue-300 bg-blue-50 dark:border-blue-600 dark:bg-blue-900/20' 
+                          : 'border-gray-200 dark:border-gray-600 hover:border-gray-300 dark:hover:border-gray-500'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isSelected}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            onProvidersChange([...selectedProviders, provider.name])
+                          } else {
+                            onProvidersChange(selectedProviders.filter(p => p !== provider.name))
+                          }
+                        }}
+                        className="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
+                      />
+                      <div 
+                        className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm"
+                        style={{ backgroundColor: uiConfig.color }}
+                      >
+                        {uiConfig.icon}
+                      </div>
+                      <div className="flex-1">
+                        <div className="font-medium text-gray-900 dark:text-white">
+                          {provider.displayName}
+                        </div>
+                        <div className="text-xs text-gray-500 dark:text-gray-400">
+                          {provider.status === 'success' ? '✓ Ready' : provider.status === 'error' ? '⚠️ Error' : 'Not tested'}
+                        </div>
+                      </div>
+                    </label>
+                  )
+                })}
+            </div>
+            
+            {providers.filter(p => p.enabled && p.hasApiKey).length === 0 && (
+              <div className="text-center py-8">
+                <div className="text-gray-500 dark:text-gray-400 mb-2">
+                  No providers configured yet
+                </div>
+                <div className="text-sm text-gray-400 dark:text-gray-500">
+                  Configure at least one provider above to start translating
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* API Key Configuration Modal */}
@@ -357,7 +434,8 @@ export function ProviderSettings({ onClose, className = '' }: ProviderSettingsPr
             </svg>
             <div className="ml-3">
               <p className="text-sm text-blue-700 dark:text-blue-300">
-                Configure at least one translation provider to start using NextDict. 
+                <strong>Step 1:</strong> Configure API keys for your preferred translation providers.<br/>
+                <strong>Step 2:</strong> Select which providers to use for translation below.<br/>
                 Your API keys are stored securely and never shared.
               </p>
             </div>
