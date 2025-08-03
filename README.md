@@ -382,13 +382,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Clerk** - Authentication infrastructure
 - **Next.js Team** - Amazing React framework
 - **Tailwind CSS** - Utility-first CSS framework
-
-## 📞 Support
-
-- **Documentation**: Check this README and [CLAUDE.md](CLAUDE.md)
-- **Issues**: [GitHub Issues](https://github.com/your-username/nextdict/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-username/nextdict/discussions)
-
 ---
 
 **NextDict** - *Translating the world, one provider at a time* 🌍✨
