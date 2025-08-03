@@ -14,7 +14,6 @@ interface TranslationInterfaceProps {
   targetLang: string
   onTargetLangChange: (lang: string) => void
   selectedProviders: TranslationProvider[]
-  onProvidersChange: (providers: TranslationProvider[]) => void
   onTranslate: () => void
   isLoading: boolean
   results: TranslationResult[]
@@ -30,7 +29,6 @@ export function TranslationInterface({
   targetLang,
   onTargetLangChange,
   selectedProviders,
-  onProvidersChange,
   onTranslate,
   isLoading,
   results,
@@ -42,8 +40,7 @@ export function TranslationInterface({
     addEntry, 
     updateEntry, 
     clearHistory,
-    stats,
-    isLoaded
+    stats
   } = useConversation()
   
   const currentEntryIdRef = useRef<string | null>(null)
@@ -156,7 +153,6 @@ export function TranslationInterface({
         targetLang={targetLang}
         onTargetLangChange={onTargetLangChange}
         selectedProviders={selectedProviders}
-        onProvidersChange={onProvidersChange}
         onTranslate={handleTranslate}
         isLoading={isLoading}
       />

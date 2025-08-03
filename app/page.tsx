@@ -302,7 +302,6 @@ export default function Home() {
               targetLang={preferences.targetLang}
               onTargetLangChange={(lang) => updatePreference('targetLang', lang)}
               selectedProviders={preferences.selectedProviders}
-              onProvidersChange={(providers) => updatePreference('selectedProviders', providers)}
               onTranslate={handleTranslate}
               isLoading={isLoading}
               results={results}
