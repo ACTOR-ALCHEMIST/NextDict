@@ -1,0 +1,186 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Next.js
+/.next/
+/out/
+/build
+/dist
+
+# Environment variables and secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# API Keys and sensitive configuration
+*.key
+*.pem
+*.p12
+*.pfx
+secrets/
+config/secrets/
+.secrets
+api-keys.json
+providers-config.local.json
+translation-config.local.json
+data/provider-configs.json
+
+# Testing
+/coverage
+*.lcov
+.nyc_output
+test-results/
+e2e-results/
+playwright-report/
+test-report/
+
+# Logs
+logs
+*.log
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Cache directories
+.cache/
+cache/
+.parcel-cache/
+.eslintcache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.tmp
+*.temp
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# AI Guidance and Development Files
+CLAUDE.md
+.claude/
+claude-*.md
+ai-instructions/
+development-notes/
+*.ai-prompt
+*.claude-prompt
+
+# Screenshots and temporary media
+screenshots/
+temp-images/
+*.screenshot
+Screenshot*.png
+/var/folders/*/T/TemporaryItems/*/Screenshot*.png
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.backup
+*.bak
+*.old
+*.orig
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+.temp/
+
+# Lock files (keep package-lock.json but ignore others)
+yarn.lock
+pnpm-lock.yaml
+
+# Local development files
+.local/
+local/
+*.local
+
+# Clerk auth secrets
+.clerk/
+clerk-*.json
+
+# Build artifacts
+*.map
+*.min.js
+*.min.css
+
+# User-specific files
+.user
+*.user
+user-settings.json
+personal-config.json
+
+# Deployment
+.vercel
+deploy/
+deployment/
+*.deploy
+
+# Docker
+docker-compose.override.yml
+
+# Analytics and tracking files
+analytics/
+tracking/
+*.analytics

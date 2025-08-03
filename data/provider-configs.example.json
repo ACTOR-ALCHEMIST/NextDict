@@ -1,0 +1,66 @@
+{
+  "providers": {
+    "openai": {
+      "name": "openai",
+      "enabled": false,
+      "lastUpdated": "2025-01-01T00:00:00.000Z",
+      "apiKey": "",
+      "model": "gpt-4o-mini",
+      "customSettings": {
+        "temperature": 0.1
+      }
+    },
+    "gemini": {
+      "name": "gemini",
+      "enabled": false,
+      "lastUpdated": "2025-01-01T00:00:00.000Z",
+      "apiKey": "",
+      "model": "gemini-1.5-flash",
+      "customSettings": {
+        "generationConfig": {
+          "temperature": 0.1,
+          "topK": 40,
+          "topP": 0.95,
+          "maxOutputTokens": 2048
+        }
+      }
+    },
+    "deepl": {
+      "name": "deepl",
+      "enabled": false,
+      "lastUpdated": "2025-01-01T00:00:00.000Z",
+      "apiKey": "",
+      "customSettings": {}
+    },
+    "google": {
+      "name": "google",
+      "enabled": false,
+      "lastUpdated": "2025-01-01T00:00:00.000Z",
+      "apiKey": "",
+      "customSettings": {}
+    },
+    "bing": {
+      "name": "bing",
+      "enabled": false,
+      "lastUpdated": "2025-01-01T00:00:00.000Z",
+      "apiKey": "",
+      "customSettings": {}
+    },
+    "youdao": {
+      "name": "youdao",
+      "enabled": false,
+      "lastUpdated": "2025-01-01T00:00:00.000Z",
+      "apiKey": "",
+      "customSettings": {}
+    },
+    "baidu": {
+      "name": "baidu",
+      "enabled": false,
+      "lastUpdated": "2025-01-01T00:00:00.000Z",
+      "apiKey": "",
+      "customSettings": {}
+    }
+  },
+  "version": "1.0.0",
+  "lastModified": "2025-01-01T00:00:00.000Z"
+}

@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white;
+  }
+
+  /* Ensure proper viewport height on mobile */
+  .viewport-height {
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for modern browsers */
+  }
+
+  /* Mobile keyboard handling */
+  .mobile-viewport {
+    height: 100vh;
+    height: 100svh; /* Small viewport height - excludes soft keyboard */
+  }
+
+  /* Prevent zoom on input focus in iOS Safari */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  /* Smooth scrolling for conversation */
+  .conversation-scroll {
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    /* Ensure scrolling works in flex containers */
+    flex-shrink: 1;
+    min-height: 0;
+  }
+
+  /* Floating input panel positioning */
+  .floating-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+  }
+
+  /* Safe area handling for devices with notches */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  /* iOS keyboard detection - experimental */
+  @supports (height: 100dvh) {
+    .keyboard-aware {
+      height: 100dvh;
+    }
+  }
+
+  /* Blur backdrop */
+  .backdrop-blur-custom {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Chat bubble animations */
+  .chat-bubble {
+    animation: slideInUp 0.3s ease-out;
+  }
+
+  @keyframes slideInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Provider icon animations */
+  .provider-icon {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .provider-icon:hover {
+    transform: scale(1.1);
+  }
+
+  /* Custom scrollbar for webkit browsers */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-gray-800;
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 dark:bg-gray-600;
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-500 dark:bg-gray-500;
+  }
+
+  /* Text selection styling */
+  ::selection {
+    @apply bg-blue-200 dark:bg-blue-800;
+  }
+
+  /* Focus ring styling */
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900;
+  }
+}
+
+@layer components {
+  /* Chat bubble styles */
+  .chat-bubble-user {
+    @apply bg-blue-600 text-white rounded-2xl rounded-br-md px-4 py-3 shadow-sm max-w-[80%] ml-auto;
+  }
+
+  .chat-bubble-ai {
+    @apply bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl rounded-bl-md px-4 py-3 shadow-sm max-w-[80%];
+  }
+
+  .chat-bubble-error {
+    @apply bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-2xl rounded-bl-md px-4 py-3 shadow-sm max-w-[80%];
+  }
+
+  /* Input panel styles */
+  .input-panel {
+    @apply bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-t border-gray-200 dark:border-gray-700;
+  }
+
+  .input-field {
+    @apply w-full resize-none bg-transparent text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none;
+  }
+
+  /* Provider selection styles */
+  .provider-chip {
+    @apply flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium transition-colors;
+  }
+
+  .provider-chip-selected {
+    @apply bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800;
+  }
+
+  .provider-chip-unselected {
+    @apply bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-600;
+  }
+
+  /* Typography */
+  .text-bubble {
+    @apply text-sm leading-relaxed break-words;
+  }
+
+  .text-meta {
+    @apply text-xs text-gray-500 dark:text-gray-400;
+  }
+
+  /* Layout utilities */
+  .full-height {
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .safe-full-height {
+    height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  }
+
+  /* Scrollable container in flex layout */
+  .scrollable-flex {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Chat container specific scrolling */
+  .chat-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* Minimal bottom padding since input panel is no longer floating */
+  .conversation-bottom-padding {
+    padding-bottom: 24px; /* 简单的底部间距 */
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* iOS specific fixes */
+@supports (-webkit-touch-callout: none) {
+  /* iOS Safari specific styling */
+  .ios-input-fix {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+  
+  /* Prevent rubber band scrolling */
+  .no-bounce {
+    overscroll-behavior-y: none;
+    -webkit-overflow-scrolling: touch;
+  }
+}
